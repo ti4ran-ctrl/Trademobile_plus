@@ -140,7 +140,7 @@ const yr=$('year');yr.innerHTML='<option value="">בחר שנתון</option>';Ob
 const pn=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isNaN(n)?0:n};
 const fn=n=>n.toLocaleString('he-IL');
 const cur=(n,d=0)=>'₪ '+(isFinite(n)?n:0).toLocaleString('he-IL',{minimumFractionDigits:d,maximumFractionDigits:d});
-const BASE_USED=.079,BASE_NEW=.0599,pf=x=>+(x*100).toFixed(2)+'%',sur=l=>l>500000?.03:l>349000?.02:l>200000?.01:0;
+const BASE_USED=.0799,BASE_NEW=.0599,pf=x=>+(x*100).toFixed(2)+'%',sur=l=>l>500000?.03:l>349000?.02:l>200000?.01:0;
 const lt=y=>(L[y].t.length?L[y].t.map(([m,p])=>`${m} תשלומים/${p*100}% בלון`).join(', '):'ללא בלון')+`, עד ${L[y].max} תשלומים`;
 const maxP=(y,m)=>{let b=0;L[y].t.forEach(([tm,tp])=>{if(tm>=m)b=Math.max(b,tp)});return b};
 function pmt(loan,bal,m,r){const mr=r/12,p=loan-bal;if(!m)return 0;return(mr?mr*p/(1-Math.pow(1+mr,-m)):p/m)+bal*mr}
@@ -150,7 +150,7 @@ function calc(){
  const noY=used&&!yr.value,y=used&&yr.value?+yr.value:2026,mx=L[y].max;
  let m=Math.round(pn($('months').value));if(m>mx){m=mx;$('months').value=mx}
  const price=pn($('price').value),loan=pn($('loan').value);let bal=pn($('bal').value);
- const BASE=used?BASE_USED:BASE_NEW,s=sur(loan),r=BASE+s;
+ const BASE=used?BASE_USED:BASE_NEW,s=0,r=BASE;
  $('rdesc').textContent=s?`${pf(BASE)} + ${pf(s)} = ${pf(BASE+s)}`:pf(BASE);
  $('lim').innerHTML='<b style="color:var(--gold)">⚠️ מגבלות:</b> '+(noY?'בחרו שנתון להצגת המגבלות':(used?'':'0 ק״מ – ')+lt(y));
  $('slider').max=mx;
